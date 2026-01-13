@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EMONLAB | Pro Portfolio V3</title>
+  <meta name="description" content="Emon - Advanced portfolio with admin mode, drag drop cover upload, edit & protected delete."/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+
+<body>
+  <!-- Background -->
+  <div class="bg">
+    <canvas id="stars"></canvas>
+    <div class="glow"></div>
+    <div class="grid"></div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="nav">
+    <div class="logo">EMON<span>LAB</span></div>
+
+    <nav class="links">
+      <a href="#home">Home</a>
+      <a href="#projects">Projects</a>
+      <a href="#tools">Tools</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="btn" id="themeBtn" title="Accent Theme">⚡ Neon</button>
+
+      <button class="btn" id="adminBtn" title="Admin Mode (locked)">🔒 Admin</button>
+
+      <button class="btn" id="exportBtn" title="Export Projects JSON">⬇ Export</button>
+
+      <label class="btn file-btn" title="Import JSON">
+        ⬆ Import
+        <input type="file" id="importFile" accept="application/json" hidden>
+      </label>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="hero-left">
+      <div class="badge">🚀 Pro Portfolio System — V3 Admin Edition</div>
+
+      <h1>
+        Build. Ship. <span class="grad">Showcase.</span>
+      </h1>
+
+      <p>
+        Admin locked portfolio with drag-drop cover uploads, edit & protected delete.
+        100% unique repo feature set.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#projects" class="cta">View Projects</a>
+        <a href="#tools" class="cta ghost">Add Project</a>
+      </div>
+
+      <div class="quick">
+        <div class="chip">Admin Mode</div>
+        <div class="chip">Drag Drop Cover</div>
+        <div class="chip">Edit System</div>
+        <div class="chip">Export / Import</div>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="num" id="projCount">0</div>
+          <div class="label">Projects</div>
+        </div>
+        <div class="stat">
+          <div class="num" id="featuredCount">0</div>
+          <div class="label">Featured</div>
+        </div>
+        <div class="stat">
+          <div class="num" id="adminState">OFF</div>
+          <div class="label">Admin Mode</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="orb-card magnetic">
+        <div class="orb"></div>
+        <div class="orb-info">
+          <h3>V3 Unique Features</h3>
+          <p>Admin Mode • Edit • Drag Drop Cover • Protected Delete</p>
+        </div>
+      </div>
+
+      <div class="floating-cards">
+        <div class="mini">🔐 Admin</div>
+        <div class="mini">🖼 Cover</div>
+        <div class="mini">✏️ Edit</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section class="section" id="projects">
+    <div class="section-head">
+      <h2>⚡ Projects</h2>
+      <p>Click card → view details. Admin Mode ON → Edit/Delete enabled.</p>
+    </div>
+
+    <div class="controls">
+      <input id="searchInput" class="control" placeholder="Search project title / stack / tags..." />
+
+      <select id="filterSelect" class="control">
+        <option value="all">All Categories</option>
+        <option value="android">Android</option>
+        <option value="web">Web</option>
+        <option value="backend">Backend</option>
+        <option value="firebase">Firebase</option>
+        <option value="ai">AI</option>
+      </select>
+
+      <select id="sortSelect" class="control">
+        <option value="new">Sort: Newest</option>
+        <option value="old">Sort: Oldest</option>
+        <option value="az">Sort: A → Z</option>
+        <option value="featured">Sort: Featured First</option>
+      </select>
+
+      <button class="btn danger" id="clearBtn">🗑 Clear</button>
+    </div>
+
+    <div class="project-grid" id="projectGrid"></div>
+  </section>
+
+  <!-- Tools -->
+  <section class="section" id="tools">
+    <div class="section-head">
+      <h2>🧰 Portfolio Tools</h2>
+      <p>Add project with cover upload. Cover will be saved locally.</p>
+    </div>
+
+    <div class="upload-wrap">
+      <form id="uploadForm" class="form">
+
+        <div class="row">
+          <input type="text" id="title" placeholder="Project Title" required />
+          <select id="category" required>
+            <option value="">Category</option>
+            <option value="android">Android</option>
+            <option value="web">Web</option>
+            <option value="backend">Backend</option>
+            <option value="firebase">Firebase</option>
+            <option value="ai">AI</option>
+          </select>
+        </div>
+
+        <div class="row">
+          <input type="text" id="stack" placeholder="Tech Stack (ex: Java • Firebase • PHP)" required />
+          <input type="text" id="tags" placeholder="Tags (comma separated) ex: auth, ui, api" />
+        </div>
+
+        <textarea id="desc" placeholder="Full Description" required></textarea>
+
+        <div class="row">
+          <input type="url" id="demo" placeholder="Live Demo Link (optional)" />
+          <input type="url" id="repo" placeholder="GitHub Repo Link (optional)" />
+        </div>
+
+        <!-- Drag Drop Cover -->
+        <div class="dropzone" id="dropzone">
+          <input type="file" id="coverFile" accept="image/*" hidden />
+          <div class="dz-top">
+            <div class="dz-title">🖼 Drag & Drop Cover Image</div>
+            <div class="dz-sub">or click to select (jpg/png/webp)</div>
+          </div>
+          <div class="dz-preview" id="coverPreview"></div>
+        </div>
+
+        <div class="row">
+          <label class="checkbox">
+            <input type="checkbox" id="featured"/>
+            <span>Featured / Pin</span>
+          </label>
+
+          <button class="btn" type="button" id="removeCoverBtn">Remove Cover</button>
+        </div>
+
+        <button class="cta wide" type="submit">✨ Add Project</button>
+        <button class="cta ghost wide" type="button" id="seedBtn">⚡ Add Sample Projects</button>
+      </form>
+
+      <div class="tips">
+        <h3>✅ Notes</h3>
+        <ul>
+          <li>Admin Mode ON হলে Edit/Delete show হবে</li>
+          <li>Cover localStorage এ base64 হিসেবে save হবে</li>
+          <li>Export JSON দিয়ে backup</li>
+        </ul>
+        <div class="note">
+          Admin Secret Key: <b>EMON-ADMIN-2026</b> (চাইলে বদলে দিও)
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="section" id="contact">
+    <div class="section-head">
+      <h2>📩 Contact</h2>
+      <p>Direct contact links (Edit your links here)</p>
+    </div>
+
+    <div class="contact-card">
+      <div class="who">
+        <h3>Abul Kashem Emon</h3>
+        <p>Android + Web Developer • Bangladesh</p>
+        <div class="muted">Available for remote jobs + freelance</div>
+      </div>
+
+      <!-- 🔥 EDIT LINKS HERE -->
+      <div class="contact-actions">
+        <a class="cta" target="_blank" href="https://facebook.com/">Facebook</a>
+        <a class="cta ghost" target="_blank" href="https://wa.me/8801XXXXXXXXX">WhatsApp</a>
+        <a class="cta ghost" target="_blank" href="https://imo.im/">IMO</a>
+        <a class="cta ghost" target="_blank" href="https://t.me/">Telegram</a>
+        <a class="cta ghost" href="mailto:yourmail@gmail.com">Email</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span>© <span id="year"></span> EMONLAB — Pro Portfolio V3</span>
+  </footer>
+
+  <!-- Modal -->
+  <div class="modal" id="modal">
+    <div class="modal-card">
+      <button class="modal-close" id="modalClose">✕</button>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Edit Modal -->
+  <div class="modal" id="editModal">
+    <div class="modal-card">
+      <button class="modal-close" id="editClose">✕</button>
+      <div class="modal-body" id="editBody"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+
